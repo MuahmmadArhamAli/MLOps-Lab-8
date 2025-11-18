@@ -1,0 +1,25 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/house_data.csv
+    params:
+      - data
+      - preprocessing
+    outs:
+      - data/processed/
+  
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/
+    params:
+      - model
+      - preprocessing
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics.json:
+          cache: false

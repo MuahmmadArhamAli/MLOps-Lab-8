@@ -1,0 +1,15 @@
+data:
+  dataset_path: "data/house_data.csv"
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  features: ['bedrooms', 'bathrooms', 'area', 'location']
+  target: 'price'
+
+model:
+  name: "random_forest"
+  params:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
